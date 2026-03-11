@@ -1,0 +1,52 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Tracking\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{371FF5E2-61AA-842B-CB0B-48F8B921569A}|STDERP_EYS.csproj|c:\\users\\gorkempc\\documents\\github\\documentation_tracking\\views\\dokumanyonetimi.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{371FF5E2-61AA-842B-CB0B-48F8B921569A}|STDERP_EYS.csproj|solutionrelative:views\\dokumanyonetimi.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{371FF5E2-61AA-842B-CB0B-48F8B921569A}|STDERP_EYS.csproj|c:\\users\\gorkempc\\documents\\github\\documentation_tracking\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{371FF5E2-61AA-842B-CB0B-48F8B921569A}|STDERP_EYS.csproj|solutionrelative:views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Tracking\\Views\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Tracking\\Views\\MainWindow.xaml",
+              "RelativeToolTip": "Views\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-11T07:45:17.295Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DokumanYonetimi.xaml",
+              "DocumentMoniker": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Tracking\\Views\\DokumanYonetimi.xaml",
+              "RelativeDocumentMoniker": "Views\\DokumanYonetimi.xaml",
+              "ToolTip": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Tracking\\Views\\DokumanYonetimi.xaml",
+              "RelativeToolTip": "Views\\DokumanYonetimi.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-11T07:45:05.676Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<Window x:Class="STDERP_EYS.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="STDERP EYS - Doküman Yönetim Sistemi" Height="350" Width="450" WindowStartupLocation="CenterScreen" Background="#f8fafc">
+    <Grid>
+        <Border Background="White" CornerRadius="10" Padding="30" Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="15" ShadowDepth="5"/>
+            </Border.Effect>
+            <StackPanel Width="280">
+                <TextBlock Text="STDERP EYS" FontSize="26" FontWeight="Bold" Foreground="#1e293b" HorizontalAlignment="Center" Margin="0,0,0,5" />
+                <TextBlock Text="Doküman Yönetimi" FontSize="14" Foreground="#64748b" HorizontalAlignment="Center" Margin="0,0,0,30" />
+                
+                <Button Content="Kategori Yönetimi" Height="45" Margin="0,0,0,15" Click="BtnKategoriYonetimi_Click" 
+                        Style="{StaticResource ModernButton}" FontSize="15" />
+                
+                <Button Content="Doküman Yönetimi" Height="45" Click="BtnDokumanYonetimi_Click" 
+                        Style="{StaticResource SuccessButton}" FontSize="15" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
