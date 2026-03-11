@@ -29,8 +29,7 @@
               "ToolTip": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Tracking\\Views\\MainWindow.xaml",
               "RelativeToolTip": "Views\\MainWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-03-11T07:45:17.295Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-11T07:45:17.295Z"
             },
             {
               "$type": "Document",
@@ -38,8 +37,8 @@
               "Title": "DokumanYonetimi.xaml",
               "DocumentMoniker": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Tracking\\Views\\DokumanYonetimi.xaml",
               "RelativeDocumentMoniker": "Views\\DokumanYonetimi.xaml",
-              "ToolTip": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Tracking\\Views\\DokumanYonetimi.xaml",
-              "RelativeToolTip": "Views\\DokumanYonetimi.xaml",
+              "ToolTip": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Tracking\\Views\\DokumanYonetimi.xaml*",
+              "RelativeToolTip": "Views\\DokumanYonetimi.xaml*",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-03-11T07:45:05.676Z",
               "EditorCaption": ""
