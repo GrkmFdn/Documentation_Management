@@ -98,7 +98,7 @@
             <Setter Property="GridLinesVisibility" Value="Horizontal"/>
             <Setter Property="HorizontalGridLinesBrush" Value="#f1f5f9"/>
             <Setter Property="VerticalGridLinesBrush" Value="Transparent"/>
-            <Setter Property="RowHeight" Value="40"/>
+            <Setter Property="MinRowHeight" Value="40"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Foreground" Value="#334155"/>
             <Setter Property="CellStyle">

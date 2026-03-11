@@ -108,17 +108,25 @@
                 <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="10" ShadowDepth="2"/>
             </Border.Effect>
             <DataGrid x:Name="dgDokumanlar" AutoGenerateColumns="False" IsReadOnly="True" 
-                      SelectionMode="Single" SelectionChanged="DgDokumanlar_SelectionChanged" BorderThickness="0" HorizontalScrollBarVisibility="Auto">
+                      SelectionMode="Single" SelectionChanged="DgDokumanlar_SelectionChanged" BorderThickness="0" 
+                      HorizontalScrollBarVisibility="Disabled" CanUserResizeColumns="False">
+                <DataGrid.Resources>     
+                    <Style x:Key="WrapText" TargetType="TextBlock">
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                        <Setter Property="Margin" Value="4" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                    </Style>
+                </DataGrid.Resources>
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Kategori" Binding="{Binding KategoriAdi}" />
-                    <DataGridTextColumn Header="Doküman No" Binding="{Binding DokumanNo}" />
-                    <DataGridTextColumn Header="Doküman Adı" Binding="{Binding DokumanAdi}" Width="250"/>
-                    <DataGridTextColumn Header="Rev No" Binding="{Binding RevizyonNo}" />
-                    <DataGridTextColumn Header="Rev Tarihi" Binding="{Binding RevizyonTarihi, StringFormat=dd.MM.yyyy}" />
-                    <DataGridTextColumn Header="Rev Gerekçesi" Binding="{Binding RevizyonGerekcesi}" Width="300" />
-                    <DataGridTextColumn Header="Hazırlayan" Binding="{Binding Hazirlayan}" />
-                    <DataGridTextColumn Header="Sorumlu" Binding="{Binding DokumanSorumlusu}" />
-                    <DataGridCheckBoxColumn Header="Aktif Mi?" Binding="{Binding Durumu}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Kategori" Binding="{Binding KategoriAdi}" ElementStyle="{StaticResource WrapText}" Width="100" />
+                    <DataGridTextColumn Header="Doküman No" Binding="{Binding DokumanNo}" ElementStyle="{StaticResource WrapText}" Width="110" />
+                    <DataGridTextColumn Header="Doküman Adı" Binding="{Binding DokumanAdi}" ElementStyle="{StaticResource WrapText}" Width="1.5*"/>
+                    <DataGridTextColumn Header="Rev No" Binding="{Binding RevizyonNo}" ElementStyle="{StaticResource WrapText}" Width="75 " />
+                    <DataGridTextColumn Header="Rev Tarihi" Binding="{Binding RevizyonTarihi, StringFormat=dd.MM.yyyy}" ElementStyle="{StaticResource WrapText}" Width="105" />
+                    <DataGridTextColumn Header="Rev Gerekçesi" Binding="{Binding RevizyonGerekcesi}" ElementStyle="{StaticResource WrapText}" Width="3*" />
+                    <DataGridTextColumn Header="Hazırlayan" Binding="{Binding Hazirlayan}" ElementStyle="{StaticResource WrapText}" Width="120" />
+                    <DataGridTextColumn Header="Sorumlu" Binding="{Binding DokumanSorumlusu}" ElementStyle="{StaticResource WrapText}" Width="120" />
+                    <DataGridCheckBoxColumn Header="Aktif Mi?" Binding="{Binding Durumu}" IsReadOnly="True" Width="100"/>
                 </DataGrid.Columns>
             </DataGrid>
         </Border>

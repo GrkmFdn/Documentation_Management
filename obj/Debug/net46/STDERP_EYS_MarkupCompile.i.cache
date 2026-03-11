@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-C:\Users\GorkemPC\Documents\GitHub\Documentation_Tracking\obj\Debug\net46\
+C:\Users\GorkemPC\Documents\GitHub\Documentation_Management\obj\Debug\net46\
 STDERP_EYS
 none
 false
 TRACE;DEBUG;NETFRAMEWORK;NET46;NET30_OR_GREATER;NET35_OR_GREATER;NET40_OR_GREATER;NET45_OR_GREATER;NET451_OR_GREATER;NET452_OR_GREATER;NET46_OR_GREATER
-C:\Users\GorkemPC\Documents\GitHub\Documentation_Tracking\App.xaml
+C:\Users\GorkemPC\Documents\GitHub\Documentation_Management\App.xaml
 3-1602937509
 
 12-363810280
 20-917093955
 Views\DokumanYonetimi.xaml;Views\KategoriYonetimi.xaml;Views\MainWindow.xaml;
 
-True
+False
 

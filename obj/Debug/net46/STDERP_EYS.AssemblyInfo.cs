@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("STDERP_EYS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b4566c803d747ee0189687fa7b0d3f9d454968c1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cecb2a7cd4be929f318bf9a638ef54210701e362")]
 [assembly: System.Reflection.AssemblyProductAttribute("STDERP_EYS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("STDERP_EYS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

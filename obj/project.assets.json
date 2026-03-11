@@ -15,11 +15,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Tracking\\STDERP_EYS.csproj",
+      "projectUniqueName": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Management\\STDERP_EYS.csproj",
       "projectName": "STDERP_EYS",
-      "projectPath": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Tracking\\STDERP_EYS.csproj",
+      "projectPath": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Management\\STDERP_EYS.csproj",
       "packagesPath": "C:\\Users\\GorkemPC\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Tracking\\obj\\",
+      "outputPath": "C:\\Users\\GorkemPC\\Documents\\GitHub\\Documentation_Management\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

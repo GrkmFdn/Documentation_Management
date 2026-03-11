@@ -100,7 +100,7 @@ namespace STDERP_EYS.Views {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/STDERP_EYS;V1.0.0.0;component/views/kategoriyonetimi.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/STDERP_EYS;component/views/kategoriyonetimi.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Views\KategoriYonetimi.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

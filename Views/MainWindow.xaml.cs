@@ -8,7 +8,6 @@ namespace STDERP_EYS.Views
         public MainWindow()
         {
             InitializeComponent();
-            DataAccess.DatabaseHelper.CheckAndInsertMockData();
         }
 
         private void BtnKategoriYonetimi_Click(object sender, RoutedEventArgs e)
