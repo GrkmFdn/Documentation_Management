@@ -1,9 +1,10 @@
-using Microsoft.Win32;
 using STDERP_EYS.DataAccess;
 using STDERP_EYS.Models;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -13,7 +14,7 @@ namespace STDERP_EYS.Views
     {
         private DokumanRepository _dokumanRepo;
         private KategoriRepository _kategoriRepo;
-        private int _selectedId = 0;
+        private List<Dokuman> _allDokumanlar;
 
         public DokumanYonetimi()
         {
@@ -28,7 +29,10 @@ namespace STDERP_EYS.Views
         {
             try
             {
-                cmbKategori.ItemsSource = _kategoriRepo.GetAll();
+                var kategoriler = _kategoriRepo.GetAll();
+                kategoriler.Insert(0, new DokumanKategori { Id = 0, KategoriAdi = "Tüm Kategoriler" });
+                cmbFiltreKategori.ItemsSource = kategoriler;
+                cmbFiltreKategori.SelectedIndex = 0;
             }
             catch (Exception ex)
             {
@@ -40,7 +44,8 @@ namespace STDERP_EYS.Views
         {
             try
             {
-                dgDokumanlar.ItemsSource = _dokumanRepo.GetAll();
+                _allDokumanlar = _dokumanRepo.GetAll();
+                FilterData();
             }
             catch (Exception ex)
             {
@@ -48,191 +53,144 @@ namespace STDERP_EYS.Views
             }
         }
 
-        private Dokuman FormGetir()
+        private void FilterData()
         {
-            return new Dokuman
+            if (_allDokumanlar == null) return;
+            
+            string searchText = txtArama.Text?.ToLower() ?? "";
+            int selectedKategoriId = cmbFiltreKategori.SelectedValue != null ? (int)cmbFiltreKategori.SelectedValue : 0;
+            
+            var filteredList = _allDokumanlar.AsEnumerable();
+
+            if (selectedKategoriId > 0)
             {
-                Id = _selectedId,
-                KategoriId = cmbKategori.SelectedValue != null ? (int)cmbKategori.SelectedValue : 0,
-                DokumanNo = txtDokumanNo.Text.Trim(),
-                DokumanAdi = txtDokumanAdi.Text.Trim(),
-                YayinTarihi = dpYayinTarihi.SelectedDate,
-                RevizyonNo = txtRevizyonNo.Text.Trim(),
-                RevizyonTarihi = dpRevizyonTarihi.SelectedDate,
-                RevizyonGerekcesi = txtRevizyonGerekcesi.Text.Trim(),
-                SaklamaSuresi = txtSaklamaSuresi.Text.Trim(),
-                DokumanSorumlusu = txtSorumlu.Text.Trim(),
-                Hazirlayan = txtHazirlayan.Text.Trim(),
-                Onaylayan = txtOnaylayan.Text.Trim(),
-                Departman = txtDepartman.Text.Trim(),
-                Durumu = chkDurum.IsChecked ?? false,
-                DosyaKlasorYolu = txtDosyaYolu.Text.Trim()
-            };
+                filteredList = filteredList.Where(d => d.KategoriId == selectedKategoriId);
+            }
+
+            if (!string.IsNullOrWhiteSpace(searchText))
+            {
+                filteredList = filteredList.Where(d => 
+                    (d.KategoriAdi != null && d.KategoriAdi.ToLower().Contains(searchText)) ||
+                    (d.DokumanNo != null && d.DokumanNo.ToLower().Contains(searchText)) ||
+                    (d.DokumanAdi != null && d.DokumanAdi.ToLower().Contains(searchText)) ||
+                    (d.RevizyonNo != null && d.RevizyonNo.ToLower().Contains(searchText)) ||
+                    (d.RevizyonGerekcesi != null && d.RevizyonGerekcesi.ToLower().Contains(searchText)) ||
+                    (d.Hazirlayan != null && d.Hazirlayan.ToLower().Contains(searchText)) ||
+                    (d.DokumanSorumlusu != null && d.DokumanSorumlusu.ToLower().Contains(searchText)) ||
+                    (d.SaklamaSuresi != null && d.SaklamaSuresi.ToLower().Contains(searchText)) ||
+                    (d.Departman != null && d.Departman.ToLower().Contains(searchText)) ||
+                    (d.Onaylayan != null && d.Onaylayan.ToLower().Contains(searchText))
+                );
+            }
+
+            dgDokumanlar.ItemsSource = filteredList.ToList();
         }
 
-        private bool IsValid()
+        private void TxtArama_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (cmbKategori.SelectedValue == null)
-            {
-                MessageBox.Show("Lütfen bir kategori seçin.", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return false;
-            }
-            if (string.IsNullOrWhiteSpace(txtDokumanAdi.Text))
-            {
-                MessageBox.Show("Doküman adı zorunludur.", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return false;
-            }
-            return true;
+            FilterData();
         }
 
-        private void BtnEkle_Click(object sender, RoutedEventArgs e)
+        private void CmbFiltreKategori_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (!IsValid()) return;
+            FilterData();
+        }
 
-            try
+        private void BtnFiltreTemizle_Click(object sender, RoutedEventArgs e)
+        {
+            cmbFiltreKategori.SelectedIndex = 0;
+            txtArama.Text = string.Empty;
+            btnFiltre.IsChecked = false;
+        }
+
+        private void BtnYeni_Click(object sender, RoutedEventArgs e)
+        {
+            var ekleGuncelleWindow = new DokumanEkleGuncelle();
+            if (ekleGuncelleWindow.ShowDialog() == true)
             {
-                var doc = FormGetir();
-                _dokumanRepo.Add(doc);
-                MessageBox.Show("Doküman başarıyla eklendi.", "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
-                ClearForm();
                 LoadData();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Ekleme sırasında hata oluştu:\n" + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
         private void BtnGuncelle_Click(object sender, RoutedEventArgs e)
         {
-            if (_selectedId == 0)
+            if (dgDokumanlar.SelectedItem is Dokuman selectedDoc)
+            {
+                var ekleGuncelleWindow = new DokumanEkleGuncelle(selectedDoc);
+                if (ekleGuncelleWindow.ShowDialog() == true)
+                {
+                    LoadData();
+                }
+            }
+            else
             {
                 MessageBox.Show("Lütfen güncellenecek dokümanı seçin.", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
             }
-            if (!IsValid()) return;
+        }
 
-            try
+        private void DgDokumanlar_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (dgDokumanlar.SelectedItem is Dokuman selectedDoc)
             {
-                var doc = FormGetir();
-                _dokumanRepo.Update(doc);
-                MessageBox.Show("Doküman güncellendi.", "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
-                ClearForm();
-                LoadData();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Güncelleme sırasında hata oluştu:\n" + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                var ekleGuncelleWindow = new DokumanEkleGuncelle(selectedDoc);
+                if (ekleGuncelleWindow.ShowDialog() == true)
+                {
+                    LoadData();
+                }
             }
         }
 
         private void BtnSil_Click(object sender, RoutedEventArgs e)
         {
-            if (_selectedId == 0)
+            if (dgDokumanlar.SelectedItem is Dokuman selectedDoc)
+            {
+                var result = MessageBox.Show("Bu dokümanı silmek istediğinize emin misiniz?", "Onay", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (result == MessageBoxResult.Yes)
+                {
+                    try
+                    {
+                        _dokumanRepo.Delete(selectedDoc.Id);
+                        MessageBox.Show("Doküman silindi.", "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
+                        LoadData();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Silme sırasında hata oluştu:\n" + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+            }
+            else
             {
                 MessageBox.Show("Lütfen silinecek dokümanı seçin.", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
             }
+        }
 
-            var result = MessageBox.Show("Bu dokümanı silmek istediğinize emin misiniz?", "Onay", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (result == MessageBoxResult.Yes)
+        private void BtnDataGridDosyaAc_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button button && button.DataContext is Dokuman selectedDoc)
             {
+                var path = selectedDoc.DosyaKlasorYolu?.Trim();
+                if (string.IsNullOrEmpty(path))
+                {
+                    MessageBox.Show("Bu dokümana ait bir dosya yolu bulunamadı.", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                if (!File.Exists(path))
+                {
+                    MessageBox.Show("Belirtilen yolda dosya bulunamadı.\n" + path, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
                 try
                 {
-                    _dokumanRepo.Delete(_selectedId);
-                    MessageBox.Show("Doküman silindi.", "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
-                    ClearForm();
-                    LoadData();
+                    Process.Start(path);
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Silme sırasında hata oluştu:\n" + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Dosya açılırken hata oluştu:\n" + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
-        }
-
-        private void BtnDosyaSec_Click(object sender, RoutedEventArgs e)
-        {
-            var dialog = new OpenFileDialog();
-            dialog.Title = "Doküman Dosyası Seç";
-            dialog.Filter = "Tüm Dosyalar (*.*)|*.*|Word Belgeleri (*.doc;*.docx)|*.doc;*.docx|PDF Dosyaları (*.pdf)|*.pdf|Excel Dosyaları (*.xls;*.xlsx)|*.xls;*.xlsx";
-            
-            if (dialog.ShowDialog() == true)
-            {
-                txtDosyaYolu.Text = dialog.FileName;
-            }
-        }
-
-        private void BtnDosyaAc_Click(object sender, RoutedEventArgs e)
-        {
-            var path = txtDosyaYolu.Text.Trim();
-            if (string.IsNullOrEmpty(path))
-            {
-                MessageBox.Show("Lütfen açılacak bir dosya seçin veya eklenmiş bir dokümanın yolunu kontrol edin.", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
-            if (!File.Exists(path))
-            {
-                MessageBox.Show("Belirtilen yolda dosya bulunamadı.\n" + path, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-
-            try
-            {
-                Process.Start(path);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Dosya açılırken hata oluştu:\n" + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
-        private void BtnTemizle_Click(object sender, RoutedEventArgs e)
-        {
-            ClearForm();
-        }
-
-        private void DgDokumanlar_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (dgDokumanlar.SelectedItem is Dokuman selected)
-            {
-                _selectedId = selected.Id;
-                cmbKategori.SelectedValue = selected.KategoriId;
-                txtDokumanNo.Text = selected.DokumanNo;
-                txtDokumanAdi.Text = selected.DokumanAdi;
-                dpYayinTarihi.SelectedDate = selected.YayinTarihi;
-                txtRevizyonNo.Text = selected.RevizyonNo;
-                dpRevizyonTarihi.SelectedDate = selected.RevizyonTarihi;
-                txtRevizyonGerekcesi.Text = selected.RevizyonGerekcesi;
-                txtSaklamaSuresi.Text = selected.SaklamaSuresi;
-                txtSorumlu.Text = selected.DokumanSorumlusu;
-                txtHazirlayan.Text = selected.Hazirlayan;
-                txtOnaylayan.Text = selected.Onaylayan;
-                txtDepartman.Text = selected.Departman;
-                chkDurum.IsChecked = selected.Durumu;
-                txtDosyaYolu.Text = selected.DosyaKlasorYolu;
-            }
-        }
-
-        private void ClearForm()
-        {
-            _selectedId = 0;
-            cmbKategori.SelectedValue = null;
-            txtDokumanNo.Clear();
-            txtDokumanAdi.Clear();
-            dpYayinTarihi.SelectedDate = null;
-            txtRevizyonNo.Clear();
-            dpRevizyonTarihi.SelectedDate = null;
-            txtRevizyonGerekcesi.Clear();
-            txtSaklamaSuresi.Clear();
-            txtSorumlu.Clear();
-            txtHazirlayan.Clear();
-            txtOnaylayan.Clear();
-            txtDepartman.Clear();
-            chkDurum.IsChecked = true;
-            txtDosyaYolu.Clear();
-            dgDokumanlar.SelectedItem = null;
         }
     }
 }

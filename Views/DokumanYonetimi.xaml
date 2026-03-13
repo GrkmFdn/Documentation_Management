@@ -1,114 +1,69 @@
 <Window x:Class="STDERP_EYS.Views.DokumanYonetimi"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Doküman Yönetimi" Height="800" Width="1400" WindowStartupLocation="CenterScreen" Background="#f8fafc">
+        Title="Doküman Yönetimi" Height="800" Width="1450" WindowStartupLocation="CenterScreen" Background="#f8fafc">
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="20"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Form Area -->
-        <Border Background="White" CornerRadius="8" Padding="20">
+        <!-- Top Controls Area -->
+        <Border Grid.Row="0" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,20">
             <Border.Effect>
                 <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="10" ShadowDepth="2"/>
             </Border.Effect>
-            <StackPanel>
-                <TextBlock Text="Doküman Bilgileri" FontSize="16" FontWeight="Bold" Foreground="#1e293b" Margin="0,0,0,0"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
                 
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" MinWidth="130" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="40" />
-                        <ColumnDefinition Width="Auto" MinWidth="140" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" Grid.Column="0">
+                    <TextBlock Text="Arama:" VerticalAlignment="Center" FontWeight="Medium" Margin="0,0,10,0"/>
+                    <TextBox x:Name="txtArama" Width="300" Height="32" TextChanged="TxtArama_TextChanged" Padding="5,0" VerticalContentAlignment="Center"/>
                     
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="40" />
-                        <RowDefinition Height="40" />
-                        <RowDefinition Height="40" />
-                        <RowDefinition Height="40" />
-                        <RowDefinition Height="40" />
-                        <RowDefinition Height="40" />
-                        <RowDefinition Height="40" />
-                        <RowDefinition Height="40" />
-                    </Grid.RowDefinitions>
-
-                    <!-- Column 1 -->
-                    <TextBlock Text="Kategori:" VerticalAlignment="Center" Grid.Row="0" Grid.Column="0" FontWeight="Medium"/>
-                    <ComboBox x:Name="cmbKategori" Grid.Row="0" Grid.Column="1" Height="32" DisplayMemberPath="KategoriAdi" SelectedValuePath="Id" Padding="8,4" />
-
-                    <TextBlock Text="Doküman No:" VerticalAlignment="Center" Grid.Row="1" Grid.Column="0" FontWeight="Medium"/>
-                    <TextBox x:Name="txtDokumanNo" Grid.Row="1" Grid.Column="1" Height="32" />
-
-                    <TextBlock Text="Doküman Adı:" VerticalAlignment="Center" Grid.Row="2" Grid.Column="0" FontWeight="Medium"/>
-                    <TextBox x:Name="txtDokumanAdi" Grid.Row="2" Grid.Column="1" Height="32" />
-
-                    <TextBlock Text="Yayın Tarihi:" VerticalAlignment="Center" Grid.Row="3" Grid.Column="0" FontWeight="Medium"/>
-                    <DatePicker x:Name="dpYayinTarihi" Grid.Row="3" Grid.Column="1" Height="32" />
-
-                    <TextBlock Text="Revizyon No:" VerticalAlignment="Center" Grid.Row="4" Grid.Column="0" FontWeight="Medium"/>
-                    <TextBox x:Name="txtRevizyonNo" Grid.Row="4" Grid.Column="1" Height="32" />
-
-                    <TextBlock Text="Rev. Tarihi:" VerticalAlignment="Center" Grid.Row="5" Grid.Column="0" FontWeight="Medium"/>
-                    <DatePicker x:Name="dpRevizyonTarihi" Grid.Row="5" Grid.Column="1" Height="32" />
-
-                    <TextBlock Text="Rev. Gerekçesi:" VerticalAlignment="Center" Grid.Row="6" Grid.Column="0" FontWeight="Medium"/>
-                    <TextBox x:Name="txtRevizyonGerekcesi" Grid.Row="6" Grid.Column="1" Height="32" />
-
-                    <!-- Column 2 -->
-                    <TextBlock Text="Saklama Süresi:" VerticalAlignment="Center" Grid.Row="0" Grid.Column="3" FontWeight="Medium"/>
-                    <TextBox x:Name="txtSaklamaSuresi" Grid.Row="0" Grid.Column="4" Height="32" />
-
-                    <TextBlock Text="Doküman Sorumlusu:" VerticalAlignment="Center" Grid.Row="1" Grid.Column="3" FontWeight="Medium"/>
-                    <TextBox x:Name="txtSorumlu" Grid.Row="1" Grid.Column="4" Height="32" />
-
-                    <TextBlock Text="Hazırlayan:" VerticalAlignment="Center" Grid.Row="2" Grid.Column="3" FontWeight="Medium"/>
-                    <TextBox x:Name="txtHazirlayan" Grid.Row="2" Grid.Column="4" Height="32" />
-
-                    <TextBlock Text="Onaylayan:" VerticalAlignment="Center" Grid.Row="3" Grid.Column="3" FontWeight="Medium"/>
-                    <TextBox x:Name="txtOnaylayan" Grid.Row="3" Grid.Column="4" Height="32" />
-
-                    <TextBlock Text="Departman:" VerticalAlignment="Center" Grid.Row="4" Grid.Column="3" FontWeight="Medium"/>
-                    <TextBox x:Name="txtDepartman" Grid.Row="4" Grid.Column="4" Height="32" />
-
-                    <TextBlock Text="Durumu:" VerticalAlignment="Center" Grid.Row="5" Grid.Column="3" FontWeight="Medium"/>
-                    <CheckBox x:Name="chkDurum" Content="Aktif" VerticalAlignment="Center" Grid.Row="5" Grid.Column="4" IsChecked="True"/>
-
-                    <TextBlock Text="Dosya:" VerticalAlignment="Center" Grid.Row="6" Grid.Column="3" FontWeight="Medium"/>
-                    <Grid Grid.Row="6" Grid.Column="4">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="80" />
-                            <ColumnDefinition Width="90" />
-                        </Grid.ColumnDefinitions>
-                        <Border BorderBrush="#cbd5e1" BorderThickness="1" CornerRadius="5" Background="#f1f5f9">
-                            <TextBox x:Name="txtDosyaYolu" Height="30" IsReadOnly="True" Background="Transparent" BorderThickness="0" Margin="2,0"/>
+                    <!-- Filter Button & Popup -->
+                    <ToggleButton x:Name="btnFiltre" Width="38" Height="32" Margin="10,0,0,0" ToolTip="Filtrele" Style="{DynamicResource {x:Static ToolBar.ToggleButtonStyleKey}}">
+                        <Border Background="#f1f5f9" BorderBrush="#cbd5e1" BorderThickness="1" CornerRadius="4" Width="34" Height="28">
+                            <Path Data="M 3 3 L 13 3 L 9.5 8 L 9.5 13 L 6.5 15 L 6.5 8 Z" Fill="#475569" Stretch="Uniform" Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
-                        <Button x:Name="btnDosyaSec" Content="Gözat..." Grid.Column="1" Height="32" Margin="5,0,0,0" Click="BtnDosyaSec_Click" Style="{StaticResource ModernButton}" Padding="0"/>
-                        <Button x:Name="btnDosyaAc" Content="Dosyayı Aç" Grid.Column="2" Height="32" Margin="5,0,0,0" Click="BtnDosyaAc_Click" Style="{StaticResource WarningButton}" Padding="0"/>
-                    </Grid>
-                </Grid>
+                    </ToggleButton>
+                    <Popup IsOpen="{Binding IsChecked, ElementName=btnFiltre}" StaysOpen="False" PlacementTarget="{Binding ElementName=btnFiltre}" Placement="Bottom" AllowsTransparency="True">
+                        <Border Background="White" BorderBrush="#e2e8f0" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,5,15,15">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#000000" Opacity="0.15" BlurRadius="12" ShadowDepth="3"/>
+                            </Border.Effect>
+                            <StackPanel Width="220">
+                                <TextBlock Text="Kategori Filtresi" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10" Foreground="#0f172a"/>
+                                
+                                <Border BorderBrush="#cbd5e1" BorderThickness="1" CornerRadius="5" Background="#f8fafc" Margin="0,0,0,5">
+                                    <ComboBox x:Name="cmbFiltreKategori" Height="34" DisplayMemberPath="KategoriAdi" SelectedValuePath="Id" SelectionChanged="CmbFiltreKategori_SelectionChanged" 
+                                              BorderThickness="0" Background="Transparent" Padding="8,4" Foreground="#334155" FontSize="14" VerticalContentAlignment="Center" Cursor="Hand" />
+                                </Border>
+                                
+                                <Button x:Name="btnFiltreTemizle" Content="Filtreyi Temizle" FontSize="12" Height="34" Click="BtnFiltreTemizle_Click" Style="{StaticResource WarningButton}" Cursor="Hand" />
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </StackPanel>
 
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
-                    <Button x:Name="btnTemizle" Content="Temizle" Width="100" Height="35" Margin="0,0,10,0" Click="BtnTemizle_Click" Style="{StaticResource WarningButton}"/>
-                    <Button x:Name="btnEkle" Content="Ekle" Width="100" Height="35" Margin="0,0,10,0" Click="BtnEkle_Click" Style="{StaticResource SuccessButton}"/>
+                <StackPanel Orientation="Horizontal" Grid.Column="2" HorizontalAlignment="Right">
+                    <Button x:Name="btnYeni" Content="Yeni" Width="100" Height="35" Margin="0,0,10,0" Click="BtnYeni_Click" Style="{StaticResource SuccessButton}"/>
                     <Button x:Name="btnGuncelle" Content="Güncelle" Width="100" Height="35" Margin="0,0,10,0" Click="BtnGuncelle_Click" Style="{StaticResource ModernButton}"/>
                     <Button x:Name="btnSil" Content="Sil" Width="100" Height="35" Click="BtnSil_Click" Style="{StaticResource DangerButton}"/>
                 </StackPanel>
-            </StackPanel>
+            </Grid>
         </Border>
 
         <!-- List Area -->
-        <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="15">
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="15">
             <Border.Effect>
                 <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="10" ShadowDepth="2"/>
             </Border.Effect>
             <DataGrid x:Name="dgDokumanlar" AutoGenerateColumns="False" IsReadOnly="True" 
-                      SelectionMode="Single" SelectionChanged="DgDokumanlar_SelectionChanged" BorderThickness="0" 
+                      SelectionMode="Single" MouseDoubleClick="DgDokumanlar_MouseDoubleClick" BorderThickness="0" 
                       HorizontalScrollBarVisibility="Disabled" CanUserResizeColumns="False">
                 <DataGrid.Resources>     
                     <Style x:Key="WrapText" TargetType="TextBlock">
@@ -121,12 +76,19 @@
                     <DataGridTextColumn Header="Kategori" Binding="{Binding KategoriAdi}" ElementStyle="{StaticResource WrapText}" Width="100" />
                     <DataGridTextColumn Header="Doküman No" Binding="{Binding DokumanNo}" ElementStyle="{StaticResource WrapText}" Width="110" />
                     <DataGridTextColumn Header="Doküman Adı" Binding="{Binding DokumanAdi}" ElementStyle="{StaticResource WrapText}" Width="1.5*"/>
-                    <DataGridTextColumn Header="Rev No" Binding="{Binding RevizyonNo}" ElementStyle="{StaticResource WrapText}" Width="75 " />
+                    <DataGridTextColumn Header="Rev No" Binding="{Binding RevizyonNo}" ElementStyle="{StaticResource WrapText}" Width="75" />
                     <DataGridTextColumn Header="Rev Tarihi" Binding="{Binding RevizyonTarihi, StringFormat=dd.MM.yyyy}" ElementStyle="{StaticResource WrapText}" Width="105" />
-                    <DataGridTextColumn Header="Rev Gerekçesi" Binding="{Binding RevizyonGerekcesi}" ElementStyle="{StaticResource WrapText}" Width="3*" />
+                    <DataGridTextColumn Header="Rev Gerekçesi" Binding="{Binding RevizyonGerekcesi}" ElementStyle="{StaticResource WrapText}" Width="2*" />
                     <DataGridTextColumn Header="Hazırlayan" Binding="{Binding Hazirlayan}" ElementStyle="{StaticResource WrapText}" Width="120" />
                     <DataGridTextColumn Header="Sorumlu" Binding="{Binding DokumanSorumlusu}" ElementStyle="{StaticResource WrapText}" Width="120" />
-                    <DataGridCheckBoxColumn Header="Aktif Mi?" Binding="{Binding Durumu}" IsReadOnly="True" Width="100"/>
+                    <DataGridCheckBoxColumn Header="Aktif Mi?" Binding="{Binding Durumu}" IsReadOnly="True" Width="90"/>
+                    <DataGridTemplateColumn Header="İşlemler" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Dosyayı Aç" Click="BtnDataGridDosyaAc_Click" Style="{StaticResource ModernButton}" Height="28" Padding="10,0"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
                 </DataGrid.Columns>
             </DataGrid>
         </Border>
