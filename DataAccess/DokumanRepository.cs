@@ -31,23 +31,23 @@ namespace STDERP_EYS.DataAccess
                     {
                         list.Add(new Dokuman
                         {
-                            Id = reader.GetInt32(0),
-                            KayitTarihi = reader.GetDateTime(1),
-                            KategoriId = reader.GetInt32(2),
-                            KategoriAdi = reader.GetString(3),
-                            DokumanNo = reader.IsDBNull(4) ? null : reader.GetString(4),
-                            DokumanAdi = reader.IsDBNull(5) ? null : reader.GetString(5),
-                            YayinTarihi = reader.IsDBNull(6) ? (DateTime?)null : reader.GetDateTime(6),
-                            RevizyonNo = reader.IsDBNull(7) ? null : reader.GetString(7),
-                            RevizyonTarihi = reader.IsDBNull(8) ? (DateTime?)null : reader.GetDateTime(8),
-                            RevizyonGerekcesi = reader.IsDBNull(9) ? null : reader.GetString(9),
-                            SaklamaSuresi = reader.IsDBNull(10) ? null : reader.GetString(10),
-                            DokumanSorumlusu = reader.IsDBNull(11) ? null : reader.GetString(11),
-                            Hazirlayan = reader.IsDBNull(12) ? null : reader.GetString(12),
-                            Onaylayan = reader.IsDBNull(13) ? null : reader.GetString(13),
-                            Departman = reader.IsDBNull(14) ? null : reader.GetString(14),
-                            Durumu = reader.GetBoolean(15),
-                            DosyaKlasorYolu = reader.IsDBNull(16) ? null : reader.GetString(16)
+                            Id = reader["id"] != DBNull.Value ? Convert.ToInt32(reader["id"]) : 0,
+                            KayitTarihi = reader["kayit_tarihi"] != DBNull.Value ? Convert.ToDateTime(reader["kayit_tarihi"]) : DateTime.MinValue,
+                            KategoriId = reader["kategori_id"] != DBNull.Value ? Convert.ToInt32(reader["kategori_id"]) : 0,
+                            KategoriAdi = reader["kategori_adi"] != DBNull.Value ? reader["kategori_adi"].ToString() : string.Empty,
+                            DokumanNo = reader["dokuman_no"] != DBNull.Value ? reader["dokuman_no"].ToString() : null,
+                            DokumanAdi = reader["dokuman_adi"] != DBNull.Value ? reader["dokuman_adi"].ToString() : null,
+                            YayinTarihi = reader["yayin_tarihi"] != DBNull.Value ? (DateTime?)Convert.ToDateTime(reader["yayin_tarihi"]) : null,
+                            RevizyonNo = reader["revizyon_no"] != DBNull.Value ? reader["revizyon_no"].ToString() : null,
+                            RevizyonTarihi = reader["revizyon_tarihi"] != DBNull.Value ? (DateTime?)Convert.ToDateTime(reader["revizyon_tarihi"]) : null,
+                            RevizyonGerekcesi = reader["revizyon_gerekcesi"] != DBNull.Value ? reader["revizyon_gerekcesi"].ToString() : null,
+                            SaklamaSuresi = reader["saklama_suresi"] != DBNull.Value ? reader["saklama_suresi"].ToString() : null,
+                            DokumanSorumlusu = reader["dokuman_sorumlusu"] != DBNull.Value ? reader["dokuman_sorumlusu"].ToString() : null,
+                            Hazirlayan = reader["hazirlayan"] != DBNull.Value ? reader["hazirlayan"].ToString() : null,
+                            Onaylayan = reader["onaylayan"] != DBNull.Value ? reader["onaylayan"].ToString() : null,
+                            Departman = reader["departman"] != DBNull.Value ? reader["departman"].ToString() : null,
+                            Durumu = reader["durumu"] != DBNull.Value ? Convert.ToBoolean(reader["durumu"]) : false,
+                            DosyaKlasorYolu = reader["dosya_klasor_yolu"] != DBNull.Value ? reader["dosya_klasor_yolu"].ToString() : null
                         });
                     }
                 }

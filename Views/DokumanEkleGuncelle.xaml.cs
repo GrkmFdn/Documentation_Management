@@ -139,6 +139,21 @@ namespace STDERP_EYS.Views
             }
         }
 
+        private void BtnDosyaKaldir_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtDosyaYolu.Text))
+            {
+                MessageBox.Show("Kaldırılacak bir dosya ilişkisi bulunamadı.", "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var result = MessageBox.Show("Dosya ilişkisini kaldırmak istediğinize emin misiniz?", "Onay", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result == MessageBoxResult.Yes)
+            {
+                txtDosyaYolu.Text = string.Empty;
+            }
+        }
+
         private void BtnIptal_Click(object sender, RoutedEventArgs e)
         {
             this.DialogResult = false;

@@ -12,10 +12,10 @@
                 <TextBlock Text="Doküman Yönetimi" FontSize="14" Foreground="#64748b" HorizontalAlignment="Center" Margin="0,0,0,30" />
                 
                 <Button Content="Kategori Yönetimi" Height="45" Margin="0,0,0,15" Click="BtnKategoriYonetimi_Click" 
-                        Style="{StaticResource ModernButton}" FontSize="15" />
+                        Style="{StaticResource ModernButton}" FontSize="15" Foreground="White" />
                 
                 <Button Content="Doküman Yönetimi" Height="45" Click="BtnDokumanYonetimi_Click" 
-                        Style="{StaticResource SuccessButton}" FontSize="15" />
+                        Style="{StaticResource SuccessButton}" FontSize="15" Foreground="White" />
             </StackPanel>
         </Border>
     </Grid>

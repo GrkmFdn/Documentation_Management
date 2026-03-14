@@ -5,8 +5,10 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
+using Excel = Microsoft.Office.Interop.Excel;
 
 namespace STDERP_EYS.Views
 {
@@ -189,6 +191,111 @@ namespace STDERP_EYS.Views
                 catch (Exception ex)
                 {
                     MessageBox.Show("Dosya açılırken hata oluştu:\n" + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+        private void BtnExcelAktar_Click(object sender, RoutedEventArgs e)
+        {
+            var currentList = dgDokumanlar.ItemsSource as List<Dokuman>;
+            if (currentList == null || currentList.Count == 0)
+            {
+                MessageBox.Show("Aktarılacak veri bulunamadı.", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            var saveDialog = new Microsoft.Win32.SaveFileDialog
+            {
+                Title = "Excel Dosyası Kaydet",
+                Filter = "Excel Dosyası (*.xlsx)|*.xlsx",
+                FileName = "Dokuman_Listesi_" + DateTime.Now.ToString("yyyyMMdd_HHmmss")
+            };
+
+            if (saveDialog.ShowDialog() != true) return;
+
+            Excel.Application excelApp = null;
+            Excel.Workbook workbook = null;
+            Excel.Worksheet worksheet = null;
+
+            try
+            {
+                excelApp = new Excel.Application();
+                excelApp.Visible = false;
+                excelApp.DisplayAlerts = false;
+
+                workbook = excelApp.Workbooks.Add();
+                worksheet = (Excel.Worksheet)workbook.Sheets[1];
+                worksheet.Name = "Doküman Listesi";
+
+                // Başlık Sütunları
+                string[] headers = { "Kategori", "Doküman No", "Doküman Adı", "Rev No", "Rev Tarihi", "Rev Gerekçesi", "Hazırlayan", "Sorumlu", "Departman", "Aktif Mi?", "Dosya Yolu" };
+                for (int i = 0; i < headers.Length; i++)
+                {
+                    worksheet.Cells[1, i + 1] = headers[i];
+                }
+
+                // Başlık Formatlaması
+                var headerRange = worksheet.Range[worksheet.Cells[1, 1], worksheet.Cells[1, headers.Length]];
+                headerRange.Font.Bold = true;
+                headerRange.Font.Color = System.Drawing.ColorTranslator.ToOle(System.Drawing.Color.White);
+                headerRange.Interior.Color = System.Drawing.ColorTranslator.ToOle(System.Drawing.Color.FromArgb(41, 128, 185));
+                headerRange.Font.Size = 11;
+                headerRange.HorizontalAlignment = Excel.XlHAlign.xlHAlignCenter;
+                headerRange.Borders.LineStyle = Excel.XlLineStyle.xlContinuous;
+                headerRange.Borders.Weight = Excel.XlBorderWeight.xlThin;
+
+                // Veri Satırları
+                for (int i = 0; i < currentList.Count; i++)
+                {
+                    var doc = currentList[i];
+                    int row = i + 2;
+
+                    worksheet.Cells[row, 1] = doc.KategoriAdi ?? "";
+                    worksheet.Cells[row, 2] = doc.DokumanNo ?? "";
+                    worksheet.Cells[row, 3] = doc.DokumanAdi ?? "";
+                    worksheet.Cells[row, 4] = doc.RevizyonNo ?? "";
+                    worksheet.Cells[row, 5] = doc.RevizyonTarihi?.ToString("dd.MM.yyyy") ?? "";
+                    worksheet.Cells[row, 6] = doc.RevizyonGerekcesi ?? "";
+                    worksheet.Cells[row, 7] = doc.Hazirlayan ?? "";
+                    worksheet.Cells[row, 8] = doc.DokumanSorumlusu ?? "";
+                    worksheet.Cells[row, 9] = doc.Departman ?? "";
+                    worksheet.Cells[row, 10] = doc.Durumu ? "Evet" : "Hayır";
+                    worksheet.Cells[row, 11] = doc.DosyaKlasorYolu ?? "";
+                }
+
+                // Veri alanı kenarlıkları
+                if (currentList.Count > 0)
+                {
+                    var dataRange = worksheet.Range[worksheet.Cells[2, 1], worksheet.Cells[currentList.Count + 1, headers.Length]];
+                    dataRange.Borders.LineStyle = Excel.XlLineStyle.xlContinuous;
+                    dataRange.Borders.Weight = Excel.XlBorderWeight.xlThin;
+                    dataRange.Borders.Color = System.Drawing.ColorTranslator.ToOle(System.Drawing.Color.FromArgb(203, 213, 225));
+                }
+
+                // Sütun genişliklerini otomatik ayarla
+                worksheet.Columns.AutoFit();
+
+                // Kaydet
+                workbook.SaveAs(saveDialog.FileName);
+
+                MessageBox.Show($"{currentList.Count} kayıt başarıyla Excel'e aktarıldı.", "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Excel'e aktarım sırasında hata oluştu:\n" + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
+                // COM nesnelerini serbest bırak (ÇOK ÖNEMLİ!)
+                if (worksheet != null) Marshal.ReleaseComObject(worksheet);
+                if (workbook != null)
+                {
+                    workbook.Close(false);
+                    Marshal.ReleaseComObject(workbook);
+                }
+                if (excelApp != null)
+                {
+                    excelApp.Quit();
+                    Marshal.ReleaseComObject(excelApp);
                 }
             }
         }

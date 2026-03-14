@@ -27,10 +27,10 @@
                 </Grid>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
-                    <Button x:Name="btnTemizle" Content="Temizle" Width="90" Height="35" Margin="0,0,10,0" Click="BtnTemizle_Click" Style="{StaticResource WarningButton}"/>
-                    <Button x:Name="btnEkle" Content="Ekle" Width="90" Height="35" Margin="0,0,10,0" Click="BtnEkle_Click" Style="{StaticResource SuccessButton}"/>
-                    <Button x:Name="btnGuncelle" Content="Güncelle" Width="90" Height="35" Margin="0,0,10,0" Click="BtnGuncelle_Click" Style="{StaticResource ModernButton}"/>
-                    <Button x:Name="btnSil" Content="Sil" Width="90" Height="35" Click="BtnSil_Click" Style="{StaticResource DangerButton}"/>
+                    <Button x:Name="btnTemizle" Content="Temizle" Width="90" Height="35" Margin="0,0,10,0" Click="BtnTemizle_Click" Style="{StaticResource WarningButton}" Foreground="White"/>
+                    <Button x:Name="btnEkle" Content="Ekle" Width="90" Height="35" Margin="0,0,10,0" Click="BtnEkle_Click" Style="{StaticResource SuccessButton}" Foreground="White"/>
+                    <Button x:Name="btnGuncelle" Content="Güncelle" Width="90" Height="35" Margin="0,0,10,0" Click="BtnGuncelle_Click" Style="{StaticResource ModernButton}" Foreground="White"/>
+                    <Button x:Name="btnSil" Content="Sil" Width="90" Height="35" Click="BtnSil_Click" Style="{StaticResource DangerButton}" Foreground="White"/>
                 </StackPanel>
             </StackPanel>
         </Border>

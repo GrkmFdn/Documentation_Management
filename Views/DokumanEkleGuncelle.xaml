@@ -76,17 +76,19 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="80" />
+                            <ColumnDefinition Width="36" />
                         </Grid.ColumnDefinitions>
                         <Border BorderBrush="#cbd5e1" BorderThickness="1" CornerRadius="5" Background="#f1f5f9">
                             <TextBox x:Name="txtDosyaYolu" Height="30" IsReadOnly="True" Background="Transparent" BorderThickness="0" Margin="2,0"/>
                         </Border>
-                        <Button x:Name="btnDosyaSec" Content="Gözat..." Grid.Column="1" Height="32" Margin="5,0,0,0" Click="BtnDosyaSec_Click" Style="{StaticResource ModernButton}" Padding="0"/>
+                        <Button x:Name="btnDosyaSec" Content="Gözat..." Grid.Column="1" Height="32" Margin="5,0,0,0" Click="BtnDosyaSec_Click" Style="{StaticResource ModernButton}" Padding="0" Foreground="White"/>
+                        <Button x:Name="btnDosyaKaldir" Content="✕" Grid.Column="2" Height="32" Width="32" Margin="4,0,0,0" Click="BtnDosyaKaldir_Click" Style="{StaticResource DangerButton}" Padding="0" Foreground="White" ToolTip="Dosya ilişkisini kaldır" FontSize="14"/>
                     </Grid>
                 </Grid>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,30,0,0">
-                    <Button x:Name="btnIptal" Content="İptal" Width="100" Height="35" Margin="0,0,10,0" Click="BtnIptal_Click" Style="{StaticResource DangerButton}"/>
-                    <Button x:Name="btnKaydet" Content="Kaydet" Width="100" Height="35" Click="BtnKaydet_Click" Style="{StaticResource SuccessButton}"/>
+                    <Button x:Name="btnIptal" Content="İptal" Width="100" Height="35" Margin="0,0,10,0" Click="BtnIptal_Click" Style="{StaticResource DangerButton}" Foreground="White"/>
+                    <Button x:Name="btnKaydet" Content="Kaydet" Width="100" Height="35" Click="BtnKaydet_Click" Style="{StaticResource SuccessButton}" Foreground="White"/>
                 </StackPanel>
             </StackPanel>
         </Border>
