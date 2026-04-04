@@ -35,7 +35,17 @@ namespace STDERP_EYS.Views
                 txtBaslik.Text = "Yeni Doküman Ekle";
                 btnKaydet.Content = "Ekle";
             }
+
+            if (!App.Flag_Guncelle)
+            {
+                btnKaydet.Visibility = Visibility.Collapsed;
+            }
+            if (!App.Flag_Sil)
+            {
+                btnDosyaKaldir.Visibility = Visibility.Collapsed;
+            }
         }
+
 
         private void LoadKategoriler()
         {

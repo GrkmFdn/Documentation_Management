@@ -1,0 +1,145 @@
+<Window x:Class="STDERP_EYS.Views.DegisiklikTalepListesi"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Değişiklik Talepleri" Height="800" Width="1400"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen" Background="#f8fafc">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Üst Kontroller -->
+        <Border Grid.Row="0" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,20">
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="10" ShadowDepth="2"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Arama + Onay Durumu Filtresi -->
+                <StackPanel Orientation="Horizontal" Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="Arama:" VerticalAlignment="Center" FontWeight="Medium" Margin="0,0,8,0"/>
+                    <TextBox x:Name="txtArama" Width="280" Height="32" TextChanged="TxtArama_TextChanged"
+                             Padding="5,0" VerticalContentAlignment="Center"/>
+
+                    <TextBlock Text="Onay Durumu:" VerticalAlignment="Center" FontWeight="Medium" Margin="18,0,8,0"/>
+                    <ComboBox x:Name="cmbFiltreOnayDurumu" Width="150" Height="32"
+                              VerticalContentAlignment="Center" Padding="8,4"
+                              SelectionChanged="CmbFiltreOnayDurumu_SelectionChanged">
+                        <ComboBoxItem Content="Tümü" IsSelected="True"/>
+                        <ComboBoxItem Content="Beklemede"/>
+                        <ComboBoxItem Content="Onaylandı"/>
+                        <ComboBoxItem Content="Ret"/>
+                    </ComboBox>
+
+                    <Button x:Name="btnFiltreTemizle" Content="Temizle" Width="80" Height="32"
+                            Margin="10,0,0,0" Click="BtnFiltreTemizle_Click"
+                            Style="{StaticResource WarningButton}" Foreground="White"/>
+                </StackPanel>
+
+                <!-- Sağ Butonlar -->
+                <StackPanel Orientation="Horizontal" Grid.Column="2" HorizontalAlignment="Right">
+                    <Button x:Name="btnYeni" Content="＋  Yeni" Width="110" Height="35"
+                            Margin="0,0,10,0" Click="BtnYeni_Click"
+                            Style="{StaticResource SuccessButton}" Foreground="White"/>
+                    <Button x:Name="btnDuzenle" Content="Düzenle" Width="110" Height="35"
+                            Margin="0,0,10,0" Click="BtnDuzenle_Click"
+                            Style="{StaticResource ModernButton}" Foreground="White"/>
+                    <Button x:Name="btnSil" Content="Sil" Width="100" Height="35"
+                            Click="BtnSil_Click"
+                            Style="{StaticResource DangerButton}" Foreground="White"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Liste Alanı -->
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="15">
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" Opacity="0.05" BlurRadius="10" ShadowDepth="2"/>
+            </Border.Effect>
+            <DataGrid x:Name="dgTalepler" AutoGenerateColumns="False" IsReadOnly="True"
+                      SelectionMode="Single" MouseDoubleClick="DgTalepler_MouseDoubleClick"
+                      BorderThickness="0" HorizontalScrollBarVisibility="Auto"
+                      CanUserResizeColumns="True">
+                <DataGrid.Resources>
+                    <Style x:Key="WrapText" TargetType="TextBlock">
+                        <Setter Property="TextWrapping" Value="Wrap"/>
+                        <Setter Property="Margin" Value="4"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+                    </Style>
+                </DataGrid.Resources>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Tarih"
+                                        Binding="{Binding Tarih, StringFormat=dd.MM.yyyy}"
+                                        ElementStyle="{StaticResource WrapText}" Width="95"/>
+                    <DataGridTextColumn Header="Doküman Adı"
+                                        Binding="{Binding DokumanAdi}"
+                                        ElementStyle="{StaticResource WrapText}" Width="220"/>
+                    <DataGridTextColumn Header="Değişikliğin Tanımı"
+                                        Binding="{Binding DegisikliginTanimi}"
+                                        ElementStyle="{StaticResource WrapText}" Width="230"/>
+                    <DataGridTextColumn Header="Etkilenen Süreç"
+                                        Binding="{Binding EtkilenenSurec}"
+                                        ElementStyle="{StaticResource WrapText}" Width="180"/>
+                    <DataGridTextColumn Header="Etkilenen Kaynaklar"
+                                        Binding="{Binding EtkilenenKaynaklar}"
+                                        ElementStyle="{StaticResource WrapText}" Width="180"/>
+                    <DataGridTextColumn Header="Risk Değerlendirmesi"
+                                        Binding="{Binding RiskDegerlendirmesi}"
+                                        ElementStyle="{StaticResource WrapText}" Width="180"/>
+                    <DataGridTextColumn Header="Değişikliği Talep Eden"
+                                        Binding="{Binding DegisiklikiTalepEden}"
+                                        ElementStyle="{StaticResource WrapText}" Width="160"/>
+                    <DataGridTemplateColumn Header="Onay Durumu" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="#f1f5f9"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding OnayDurumu}" Value="Beklemede">
+                                                    <Setter Property="Background" Value="#fef3c7"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding OnayDurumu}" Value="Onaylandı">
+                                                    <Setter Property="Background" Value="#dcfce7"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding OnayDurumu}" Value="Ret">
+                                                    <Setter Property="Background" Value="#fee2e2"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock Text="{Binding OnayDurumu}" FontWeight="SemiBold" FontSize="12">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#475569"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding OnayDurumu}" Value="Beklemede">
+                                                        <Setter Property="Foreground" Value="#92400e"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding OnayDurumu}" Value="Onaylandı">
+                                                        <Setter Property="Foreground" Value="#166534"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding OnayDurumu}" Value="Ret">
+                                                        <Setter Property="Foreground" Value="#991b1b"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Window>

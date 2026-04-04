@@ -21,5 +21,17 @@ namespace STDERP_EYS.Views
             var win = new DokumanYonetimi();
             win.ShowDialog();
         }
+
+        private void BtnDegisiklikTalebiEkle_Click(object sender, RoutedEventArgs e)
+        {
+            var win = new DegisiklikTalebiEkle();
+            win.ShowDialog();
+        }
+
+        private void BtnDegisiklikTalepleri_Click(object sender, RoutedEventArgs e)
+        {
+            var win = new DegisiklikTalepListesi();
+            win.ShowDialog();
+        }
     }
 }

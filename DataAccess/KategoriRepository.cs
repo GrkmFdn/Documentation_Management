@@ -12,7 +12,7 @@ namespace STDERP_EYS.DataAccess
             var list = new List<DokumanKategori>();
             using (var conn = DatabaseHelper.GetConnection())
             {
-                var cmd = new SqlCommand("SELECT id, kayit_tarihi, kategori_adi FROM tbl_EysDokumanKategorileri ORDER BY kategori_adi", conn);
+                var cmd = new SqlCommand("SELECT id, kayit_tarihi, kategori_adi FROM tbl_EysDokumanKategorileri ORDER BY id", conn);
                 conn.Open();
                 using (var reader = cmd.ExecuteReader())
                 {
@@ -34,7 +34,7 @@ namespace STDERP_EYS.DataAccess
         {
             using (var conn = DatabaseHelper.GetConnection())
             {
-                var cmd = new SqlCommand("INSERT INTO tbl_EysDokumanKategorileri (kayit_tarihi, kategori_adi) VALUES (@tarih, @ad)", conn);
+                var cmd = new SqlCommand("INSERT INTO tbl_EysDokumanKategorileri (kayit_tarihi, kategori_adi, k_olusturan) VALUES (@tarih, @ad, @kullanici_adi)", conn);
                 cmd.Parameters.AddWithValue("@tarih", DateTime.Now);
                 cmd.Parameters.AddWithValue("@ad", kat.KategoriAdi);
                 conn.Open();
@@ -46,9 +46,10 @@ namespace STDERP_EYS.DataAccess
         {
             using (var conn = DatabaseHelper.GetConnection())
             {
-                var cmd = new SqlCommand("UPDATE tbl_EysDokumanKategorileri SET kategori_adi = @ad WHERE id = @id", conn);
+                var cmd = new SqlCommand("UPDATE tbl_EysDokumanKategorileri SET kategori_adi = @ad, k_degistiren = @kullanici_adi, degistirme_tarihi = GETDATE() WHERE id = @id", conn);
                 cmd.Parameters.AddWithValue("@ad", kat.KategoriAdi);
                 cmd.Parameters.AddWithValue("@id", kat.Id);
+                cmd.Parameters.AddWithValue("@kullanici_adi", string.IsNullOrEmpty(App.KullaniciAdi) ? (object)DBNull.Value : App.KullaniciAdi);
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }

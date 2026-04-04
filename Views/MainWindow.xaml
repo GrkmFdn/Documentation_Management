@@ -1,7 +1,7 @@
 <Window x:Class="STDERP_EYS.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="STDERP EYS - Doküman Yönetim Sistemi" Height="350" Width="450" WindowStartupLocation="CenterScreen" Background="#f8fafc">
+        Title="STDERP EYS - Doküman Yönetim Sistemi" Height="550" Width="450" WindowStartupLocation="CenterScreen" Background="#f8fafc">
     <Grid>
         <Border Background="White" CornerRadius="10" Padding="30" Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center">
             <Border.Effect>
@@ -14,8 +14,14 @@
                 <Button Content="Kategori Yönetimi" Height="45" Margin="0,0,0,15" Click="BtnKategoriYonetimi_Click" 
                         Style="{StaticResource ModernButton}" FontSize="15" Foreground="White" />
                 
-                <Button Content="Doküman Yönetimi" Height="45" Click="BtnDokumanYonetimi_Click" 
+                <Button Content="Doküman Yönetimi" Height="45" Margin="0,0,0,15" Click="BtnDokumanYonetimi_Click" 
                         Style="{StaticResource SuccessButton}" FontSize="15" Foreground="White" />
+
+                <Button Content="Değişiklik Talebi Aç" Height="45" Margin="0,0,0,15" Click="BtnDegisiklikTalebiEkle_Click"
+                        Style="{StaticResource WarningButton}" FontSize="15" Foreground="White" />
+
+                <Button Content="Değişiklik Talepleri" Height="45" Click="BtnDegisiklikTalepleri_Click"
+                        Style="{StaticResource ModernButton}" FontSize="15" Foreground="White" />
             </StackPanel>
         </Border>
     </Grid>

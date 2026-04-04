@@ -25,6 +25,15 @@ namespace STDERP_EYS.Views
             _kategoriRepo = new KategoriRepository();
             LoadKategoriler();
             LoadData();
+
+            if(!App.Flag_Guncelle)
+            {
+                btnGuncelle.Visibility = Visibility.Collapsed;
+            }
+            if (!App.Flag_Sil)
+            {
+                btnSil.Visibility = Visibility.Collapsed;
+            }
         }
 
         private void LoadKategoriler()

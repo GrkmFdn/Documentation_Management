@@ -16,6 +16,15 @@ namespace STDERP_EYS.Views
             InitializeComponent();
             _repo = new KategoriRepository();
             LoadData();
+
+            if (!App.Flag_Guncelle)
+            {
+                btnGuncelle.Visibility = Visibility.Collapsed;
+            }
+            if (!App.Flag_Sil)
+            {
+                btnSil.Visibility = Visibility.Collapsed;
+            }
         }
 
         private void LoadData()

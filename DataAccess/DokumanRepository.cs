@@ -21,7 +21,7 @@ namespace STDERP_EYS.DataAccess
                         d.onaylayan, d.departman, d.durumu, d.dosya_klasor_yolu
                     FROM tbl_EysDokumanListesi d
                     INNER JOIN tbl_EysDokumanKategorileri k ON d.kategori_id = k.id
-                    ORDER BY d.dokuman_adi";
+                    ORDER BY d.id, d.dokuman_no ";
 
                 var cmd = new SqlCommand(query, conn);
                 conn.Open();
@@ -63,11 +63,11 @@ namespace STDERP_EYS.DataAccess
                     INSERT INTO tbl_EysDokumanListesi 
                     (kayit_tarihi, kategori_id, dokuman_no, dokuman_adi, yayin_tarihi, 
                      revizyon_no, revizyon_tarihi, revizyon_gerekcesi, saklama_suresi, 
-                     dokuman_sorumlusu, hazirlayan, onaylayan, departman, durumu, dosya_klasor_yolu) 
+                     dokuman_sorumlusu, hazirlayan, onaylayan, departman, durumu, dosya_klasor_yolu, k_olusturan) 
                     VALUES 
                     (@kayit_tarihi, @kategori_id, @dokuman_no, @dokuman_adi, @yayin_tarihi, 
                      @revizyon_no, @revizyon_tarihi, @revizyon_gerekcesi, @saklama_suresi, 
-                     @dokuman_sorumlusu, @hazirlayan, @onaylayan, @departman, @durumu, @dosya_klasor_yolu)", conn);
+                     @dokuman_sorumlusu, @hazirlayan, @onaylayan, @departman, @durumu, @dosya_klasor_yolu, @kullanici_adi)", conn);
 
                 AddParameters(cmd, d);
                 cmd.Parameters.AddWithValue("@kayit_tarihi", DateTime.Now);
@@ -96,7 +96,9 @@ namespace STDERP_EYS.DataAccess
                         onaylayan = @onaylayan, 
                         departman = @departman, 
                         durumu = @durumu, 
-                        dosya_klasor_yolu = @dosya_klasor_yolu
+                        dosya_klasor_yolu = @dosya_klasor_yolu,
+                        k_degistiren = @kullanici_adi, 
+                        degistirme_tarihi = GETDATE() 
                     WHERE id = @id", conn);
 
                 AddParameters(cmd, d);
@@ -134,6 +136,7 @@ namespace STDERP_EYS.DataAccess
             cmd.Parameters.AddWithValue("@departman", string.IsNullOrEmpty(d.Departman) ? (object)DBNull.Value : d.Departman);
             cmd.Parameters.AddWithValue("@durumu", d.Durumu);
             cmd.Parameters.AddWithValue("@dosya_klasor_yolu", string.IsNullOrEmpty(d.DosyaKlasorYolu) ? (object)DBNull.Value : d.DosyaKlasorYolu);
+            cmd.Parameters.AddWithValue("@kullanici_adi", string.IsNullOrEmpty(App.KullaniciAdi) ? (object)DBNull.Value : App.KullaniciAdi);
         }
     }
 }

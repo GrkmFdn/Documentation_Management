@@ -8,7 +8,8 @@ namespace STDERP_EYS.DataAccess
     {
         public static string GetConnectionString()
         {
-            return ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
+            return App.ConnStr;
+            //return ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
         }
 
         public static SqlConnection GetConnection()
